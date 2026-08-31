@@ -1,0 +1,17 @@
+---
+// ReferralStrip.astro — amber referral banner (skeleton §referral)
+import { SITE } from '../../config/site';
+import Btn from '../Btn.astro';
+---
+<section class="bg-gradient-to-r from-accent to-accent-2 px-4 py-16 text-center text-[#231a08]">
+  <div class="mx-auto w-full max-w-[1080px]">
+    <span class="mb-3.5 inline-block rounded-full bg-[rgba(35,26,8,0.12)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#231a08]">
+      Referral program
+    </span>
+    <p class="mb-2 text-[clamp(1.5rem,4vw,2.2rem)] font-extrabold">Refer a neighbor → get $20 off</p>
+    <p class="mx-auto mb-6 max-w-[56ch] font-semibold">
+      Every referral is our way of saying thanks. Send a friend our way and we'll knock $20 off your next visit — they get a first-visit special too.
+    </p>
+    <Btn href={`tel:${SITE.nap.phoneTel}`} variant="dark">Tell us who's coming</Btn>
+  </div>
+</section>

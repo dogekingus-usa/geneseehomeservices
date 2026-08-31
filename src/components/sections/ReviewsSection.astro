@@ -1,0 +1,32 @@
+---
+// ReviewsSection.astro — section 6: social proof cards + Google review CTA
+// PLACEHOLDERS (plan §12 item 6) — real reviews swap in via site.ts;
+// Review/AggregateRating schema stays OFF until real reviews exist.
+import { SITE } from '../../config/site';
+import SectionHead from '../SectionHead.astro';
+---
+<section id="reviews" class="bg-brand-deep px-4 py-16 text-white">
+  <div class="mx-auto w-full max-w-[1080px]">
+    <SectionHead
+      eyebrow="Reviews"
+      title={'Neighbors talk. <span class="text-accent">We listen.</span>'}
+      sub="(Swap these placeholders for your real Google reviews — they're your #1 sales tool.)"
+      dark
+    />
+    <div class="grid gap-4.5 md:grid-cols-3">
+      {SITE.reviews.map((rev) => (
+        <figure class="rounded-[14px] border border-white/12 bg-white/7 p-6">
+          <p class="mb-2.5 tracking-[2px] text-accent-2" aria-label={`Rated ${rev.stars.length} out of 5 stars`}>{rev.stars}</p>
+          <blockquote class="mb-4 text-[0.95rem] text-[#e5ece2]">"{rev.text}"</blockquote>
+          <figcaption class="text-[0.85rem] font-bold text-accent-2">
+            {rev.who}
+            <small class="block text-[0.75rem] font-semibold text-[#9fb4a4]">{rev.meta}</small>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-9 text-center">
+      Worked with us? <a href={SITE.reviewLink} target="_blank" rel="noopener" class="font-bold text-accent-2">Leave a review →</a>
+    </p>
+  </div>
+</section>

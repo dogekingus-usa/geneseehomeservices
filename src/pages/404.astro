@@ -1,0 +1,26 @@
+---
+// 404.astro — custom not-found (plan §3 infra: /404.html)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Btn from '../components/Btn.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout
+  title={`Page not found — ${SITE.name}`}
+  description="The page you're looking for doesn't exist. Head back home or call for a free estimate."
+  canonicalPath="/404.html"
+  currentPath="/404.html"
+>
+  <section class="px-4 py-24 text-center">
+    <div class="mx-auto w-full max-w-[640px]">
+      <p class="text-7xl font-extrabold text-brand">404</p>
+      <h1 class="mt-4 text-[clamp(1.7rem,4vw,2.4rem)] font-bold text-ink">That page wandered off the property line.</h1>
+      <p class="mx-auto mt-3 mb-8 max-w-[52ch] text-ink-soft">
+        The page you're looking for doesn't exist — but the four-trade crew is still here. Head home or get a free estimate.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5">
+        <Btn href="/" variant="dark">Back to Home</Btn>
+        <Btn href="/quote/" variant="amber">Get a Free Quote</Btn>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

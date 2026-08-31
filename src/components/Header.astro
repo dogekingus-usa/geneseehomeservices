@@ -1,0 +1,91 @@
+---
+// Header.astro — sticky brand header: River Curve G mark (SVG + PNG legacy
+// fallback per GO-ORDER), wordmark in HTML, desktop nav, call CTA, mobile
+// hamburger (dialog pattern — TS interactivity: Ty, D+3).
+import { SITE } from '../config/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+const cleanPath = currentPath.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === cleanPath || (h !== '/' && cleanPath.startsWith(h));
+};
+const navId = 'site-nav';
+const panelId = 'site-nav-panel';
+const btnId = 'site-nav-toggle';
+const phoneHref = `tel:${SITE.nap.phoneTel}`;
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-[10px]">
+  <div class="mx-auto flex w-full max-w-[1080px] items-center justify-between gap-4 px-4">
+    <a href="/" class="flex min-h-11 items-center gap-2.5 no-underline" aria-label="Genesee Home Services home">
+      <!-- G-mark: SVG primary, PNG legacy fallback -->
+      <picture class="h-11 w-11 flex-none">
+        <source srcset="/genesee-g-mark.svg" type="image/svg+xml" />
+        <img src="/genesee-g-mark.png" alt="" width="44" height="44" class="h-11 w-11" />
+      </picture>
+      <span class="leading-tight">
+        <span class="block text-[1.05rem] font-extrabold tracking-[0.02em] text-ink">GENESEE</span>
+        <span class="block text-[0.58rem] font-medium uppercase tracking-[0.08em] text-ink">Home Services</span>
+        <span class="block text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-moss">Lawn • Fence • Wash • Remodel</span>
+      </span>
+    </a>
+
+    <nav id={navId} class="hidden items-center gap-1.5 md:flex" aria-label="Main navigation">
+      {SITE.nav.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+          class="rounded-full px-3.5 py-2.5 text-[0.95rem] font-semibold no-underline text-ink-soft transition hover:bg-[#efe8d8] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a href={phoneHref} class="hidden items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-on-brand no-underline shadow-[0_8px_20px_rgba(20,40,28,0.3)] transition hover:bg-brand-deep min-h-11 md:inline-flex" aria-label={`Call Genesee Home Services at ${SITE.nap.phoneDisplay}`}>
+        <Icon name="phone" size={18} />
+        <span>{SITE.nap.phoneDisplay}</span>
+      </a>
+      <!-- Mobile hamburger (dialog pattern — Ty wires TS D+3) -->
+      <button
+        id={btnId}
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink md:hidden"
+        aria-expanded="false"
+        aria-controls={panelId}
+        aria-label="Open navigation menu"
+      >
+        <Icon name="menu" size={22} strokeWidth={2} />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id={panelId} class="hidden border-t border-line bg-elevated px-4 py-4 md:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <ul class="flex flex-col gap-1 text-sm font-medium text-ink-soft">
+      {SITE.nav.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class="block rounded-md px-3 py-3 no-underline transition hover:bg-surface hover:text-ink"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href={phoneHref} class="mt-2 flex items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 font-bold text-on-brand no-underline">
+          <Icon name="phone" size={17} />
+          Call {SITE.nap.phoneDisplay}
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>

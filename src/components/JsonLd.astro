@@ -1,0 +1,11 @@
+---
+// JsonLd.astro — structured data injection (Soren's templates land D+2;
+// this is the render slot. NO Review/AggregateRating without real reviews —
+// plan §6 guardrail. The homepage passes the business schema w/o ratings.)
+interface Props {
+  data: Record<string, unknown>;
+}
+const { data } = Astro.props;
+const json = JSON.stringify(data);
+---
+<script type="application/ld+json" set:html={json} />

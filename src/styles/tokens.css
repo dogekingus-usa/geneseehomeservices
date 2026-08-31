@@ -1,0 +1,98 @@
+/* ============================================================
+   geneseehomeservices.com — tokens.css (Tailwind v4 CSS-first @theme)
+   STATUS: PROVISIONAL v0.1 — astro-specialist (Astra) D0 scaffold.
+   Canonical tokens land D+2 from tailwind-specialist (Tali) per
+   architecture plan §7. This file mirrors skeleton :root tokens
+   (promo/home-services/index.html) + BRAND-IDENTITY.md hexes so the
+   build is green today. Tali's canonical tokens.css replaces this
+   file wholesale; alias layer below is the component contract — keep
+   the alias names stable.
+   Contrast notes: amber CTAs use #231a08 text (AA ✓ per skeleton);
+   pine is fills-with-white only (brand moment).
+   No tailwind.config.mjs — Commander pin 2026-08-08 (BOARD #312).
+   ============================================================ */
+@import "tailwindcss";
+
+/* ---------- 1. PRIMITIVES (raw values from skeleton :root / BRAND-IDENTITY) ---------- */
+@theme {
+  /* brand greens */
+  --color-pine:    #1B5E3F;  /* brand primary — Genesee Green */
+  --color-pine-2:  #14503a;  /* deep green (gradient) */
+  --color-moss:    #2f5d42;  /* secondary green */
+  /* accent */
+  --color-amber:   #e8a33d;  /* Sunlit Amber — CTA fills */
+  --color-amber-2: #f5b95c;  /* amber hover */
+  --color-amber-ink: #231a08; /* text on amber (AA) */
+  /* neutrals */
+  --color-cream:   #faf7f0;  /* page background */
+  --color-paper:   #fffdf8;  /* elevated cards */
+  --color-ink:     #232a26;  /* near-black w/ green undertone */
+  --color-ink-soft:#6b726c;  /* secondary text */
+  --color-line:    #e3dccb;  /* borders */
+  /* states */
+  --color-danger:  #b3422f;
+  --color-ok:      #2f7d4f;
+  /* footer */
+  --color-pine-deep: #0e1c13;
+
+  /* radius + shadow */
+  --radius-brand: 14px;
+  --shadow-card: 0 10px 30px rgba(20, 40, 28, 0.12);
+
+  /* typography — system stack only (perf budget §8: no webfonts) */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* breakpoints aligned to skeleton: sm 640 / md 860 / lg 960 */
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 960px;
+}
+
+/* ---------- 2. SEMANTIC (meaning layer) ---------- */
+@theme {
+  --color-bg-surface:  var(--color-cream);
+  --color-bg-elevated: var(--color-paper);
+  --color-bg-inverse:  var(--color-pine-2);
+  --color-bg-deep:     var(--color-pine-deep);
+
+  --color-text-primary:   var(--color-ink);
+  --color-text-secondary: var(--color-ink-soft);
+  --color-text-on-brand:  #ffffff;
+  --color-text-on-amber:  var(--color-amber-ink);
+
+  --color-brand-primary: var(--color-pine);
+  --color-brand-deep:    var(--color-pine-2);
+  --color-brand-accent:  var(--color-amber);
+  --color-brand-accent-2: var(--color-amber-2);
+  --color-brand-moss:    var(--color-moss);
+
+  --color-border-default: var(--color-line);
+  --color-border-focus:   var(--color-amber);
+
+  --color-state-error:   var(--color-danger);
+  --color-state-success: var(--color-ok);
+}
+
+/* ---------- 3. COMPONENT ALIAS LAYER (Astra) — shared components use ONLY these ----------
+   NOTE: ink/ink-soft/moss/line are intentionally NOT re-aliased here —
+   they exist as primitives above; re-aliasing them created a circular
+   var() reference (--color-ink -> --color-text-primary -> --color-ink)
+   that silently dropped #232a26 from the build (caught 2026-08-31).
+   Tali's canonical tokens.css stays authoritative; this alias set is the
+   stable contract for Header/Footer/Hero/cards/sections. */
+@theme {
+  --color-surface:     var(--color-bg-surface);
+  --color-elevated:    var(--color-bg-elevated);
+  --color-inverse:     var(--color-bg-inverse);
+  --color-deep:        var(--color-bg-deep);
+  --color-on-brand:    var(--color-text-on-brand);
+  --color-on-amber:    var(--color-text-on-amber);
+  --color-brand:       var(--color-brand-primary);
+  --color-brand-deep:  var(--color-pine-2);
+  --color-accent:      var(--color-brand-accent);
+  --color-accent-2:    var(--color-brand-accent-2);
+  --color-focus-ring:  var(--color-border-focus);
+  --color-success:     var(--color-state-success);
+  --color-error:       var(--color-state-error);
+  --radius-card:       var(--radius-brand);
+  --shadow-card:       0 10px 30px rgba(20, 40, 28, 0.12);
+}

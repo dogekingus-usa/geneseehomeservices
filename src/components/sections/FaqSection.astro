@@ -1,0 +1,24 @@
+---
+// FaqSection.astro — section 7: accessible details/summary accordion
+import { SITE } from '../../config/site';
+import SectionHead from '../SectionHead.astro';
+---
+<section id="faq" class="px-4 py-16">
+  <div class="mx-auto w-full max-w-[760px]">
+    <SectionHead
+      eyebrow="FAQ"
+      title={'Good questions. <span class="text-moss">Straight answers.</span>'}
+    />
+    <div class="grid gap-2.5">
+      {SITE.faqs.map((faq, i) => (
+        <details open={i === 0} class="overflow-hidden rounded-xl border border-line bg-elevated">
+          <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-5 py-4.5 text-base font-bold text-ink [&::-webkit-details-marker]:hidden">
+            {faq.q}
+            <span class="text-[1.4rem] font-extrabold text-moss transition-transform duration-150 group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-4.5 text-[0.95rem] text-ink-soft">{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

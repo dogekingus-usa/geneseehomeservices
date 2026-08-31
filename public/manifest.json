@@ -1,0 +1,51 @@
+{
+  "task": "genesee-g-mark",
+  "timestamp": "2026-08-31T10:05:00+07:00",
+  "style_contract": "genesee-river-curve-g-2026-08-31",
+  "status": "DELIVERED",
+  "assets": [
+    {
+      "name": "genesee-g-mark.svg",
+      "format": "SVG 1.1",
+      "size_bytes": 3757,
+      "sha256": "2154f1fd52a82dc4f8f8ee9abcbb17b0bc8f4f8f6e9521c0d6c8e279aba77798",
+      "validation": "pass",
+      "dimensions": "1024x1024 viewBox",
+      "color_count": 1,
+      "fill": "#1B5E3F",
+      "paths": 2,
+      "notes": "Primary vector. G ring + river curve as separate clean-bezier paths. Mark-only, no wordmark."
+    },
+    {
+      "name": "genesee-g-mark.png",
+      "format": "PNG 32-bit RGBA",
+      "size_bytes": 36754,
+      "sha256": "c0d0a0975c60e7d64eb446e0f3701b0768ae5fd387f168841aa93baec53bcdcc",
+      "validation": "pass",
+      "dimensions": "1024x1024",
+      "color_count": 1,
+      "fill": "#1B5E3F",
+      "notes": "Raster fallback, rendered from the SVG file. Transparent bg, mark-only."
+    }
+  ],
+  "summary": {
+    "total_assets": 2,
+    "total_bytes": 40511,
+    "trace_fidelity": {
+      "combined_iou_vs_source": 0.9916,
+      "comp1_edge_dev_mean_px": 0.44,
+      "comp2_edge_dev_mean_px": 0.4,
+      "method": "contour resample + adaptive least-squares cubic bezier fit"
+    },
+    "quality_gates": [
+      "G1 XML parse: pass",
+      "G2 sanitization (no script/entity/handler): pass",
+      "G3 fill hex exact #1B5E3F: pass",
+      "G4 wordmark not baked (0 text elements): pass",
+      "G5 rendered-SVG pixel check: pass (exact color, transparent corners)",
+      "G6 anchor economy: 39 + 40 commands per path",
+      "G7 clear space: 1/10 mark width (70.23px) all sides, zero bleed",
+      "G8 scale test: clean at 24px and 1024px (PyMuPDF render)"
+    ]
+  }
+}

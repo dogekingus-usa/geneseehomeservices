@@ -1,0 +1,31 @@
+---
+// ServicesSection.astro — section 2: four-trade grid (data from site.ts)
+import { SITE } from '../../config/site';
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import Btn from '../Btn.astro';
+---
+<section id="services" class="px-4 py-16">
+  <div class="mx-auto w-full max-w-[1080px]">
+    <SectionHead
+      eyebrow="What we do"
+      title={'Four trades. <span class="text-moss">One reliable crew.</span>'}
+      sub="Stop juggling five different contractors. We handle the outside and the inside — with one number to call."
+    />
+    <div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-4">
+      {SITE.services.map((svc) => (
+        <article class="flex flex-col gap-3 rounded-[14px] border border-line bg-elevated p-6 shadow-card transition-transform duration-150 hover:-translate-y-[3px]">
+          <div class="grid h-[54px] w-[54px] place-items-center rounded-[14px] bg-[#eaf1e7] text-moss">
+            <Icon name={svc.icon} size={26} />
+          </div>
+          <h3 class="text-[1.25rem] font-bold text-ink">{svc.name}</h3>
+          <p class="flex-1 text-[0.95rem] text-ink-soft">{svc.blurb}</p>
+          <p class="text-[0.95rem] font-extrabold text-brand">
+            {svc.price} <small class="font-semibold text-ink-soft">{svc.priceNote}</small>
+          </p>
+          <Btn href={`/${svc.slug}/`} variant="ghost" class="mt-1 self-start">View details</Btn>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

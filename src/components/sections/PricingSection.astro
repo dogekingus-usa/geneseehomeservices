@@ -1,0 +1,45 @@
+---
+// PricingSection.astro — section 5: transparent pricing cards (data from site.ts)
+import { SITE } from '../../config/site';
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import Btn from '../Btn.astro';
+---
+<section id="pricing" class="bg-[#f0ead9] px-4 py-16">
+  <div class="mx-auto w-full max-w-[1080px]">
+    <SectionHead
+      eyebrow="Honest pricing"
+      title={'Clear numbers. <span class="text-moss">No surprises.</span>'}
+      sub="Every project starts with a free, written estimate. These are starting points — final quotes depend on your property."
+      light
+    />
+    <div class="grid gap-4.5 md:grid-cols-3">
+      {SITE.pricing.map((plan) => (
+        <article
+          class={`relative flex flex-col gap-3 rounded-[14px] border bg-elevated p-7 shadow-card ${plan.featured ? 'border-2 border-accent' : 'border-line'}`}
+        >
+          {plan.featured && (
+            <span class="absolute -top-3.5 right-5 rounded-full bg-accent px-3.5 py-1.5 text-[0.72rem] font-extrabold uppercase tracking-[0.1em] text-[#231a08]">
+              Most popular
+            </span>
+          )}
+          <h3 class="text-[1.2rem] font-bold text-ink">{plan.name}</h3>
+          <p class="text-[1.9rem] font-extrabold text-brand">
+            {plan.amount} <small class="text-[0.85rem] font-semibold text-ink-soft">{plan.amountNote}</small>
+          </p>
+          <ul class="grid flex-1 gap-2 text-[0.92rem] text-ink-soft">
+            {plan.features.map((f) => (
+              <li class="flex gap-2.5">
+                <Icon name="check" size={16} strokeWidth={2.4} class="mt-1 flex-none text-success" />
+                <span>{f.strong ? <strong class="text-ink">{f.strong}</strong> : null}{f.text}</span>
+              </li>
+            ))}
+          </ul>
+          <Btn href="/quote/" variant={plan.featured ? 'amber' : 'ghost'} class="mt-2 self-start">
+            {plan.ctaLabel}
+          </Btn>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+---
+// WorkSection.astro — section 3: before/after comparison cards.
+// Markup + ARIA only (role=slider); interactivity = Ty's TS module (D+3).
+import SectionHead from '../SectionHead.astro';
+
+interface BaItem {
+  id: string;
+  title: string;
+  tag: string;
+  after: string;
+  afterLabel: string;
+  before: string;
+  beforeLabel: string;
+  afterBg: string;
+  beforeBg: string;
+}
+
+const baItems: BaItem[] = [
+  {
+    id: 'ba-lawn',
+    title: 'Weekly Lawn Maintenance',
+    tag: 'Lawn Care',
+    after: 'Freshly mowed lawn',
+    afterLabel: 'After — add your photo',
+    before: 'Overgrown yard',
+    beforeLabel: 'Before — add your photo',
+    afterBg: 'linear-gradient(135deg,#2e7d46,#1b5c30 55%,#143f22)',
+    beforeBg: 'linear-gradient(135deg,#9c8a62,#6e5f42 55%,#4a3f2a)',
+  },
+  {
+    id: 'ba-fence',
+    title: 'Privacy Fence Build',
+    tag: 'Fencing',
+    after: 'New cedar privacy fence',
+    afterLabel: 'After — add your photo',
+    before: 'Rotting old fence',
+    beforeLabel: 'Before — add your photo',
+    afterBg: 'linear-gradient(135deg,#6b4a2f,#4a3220 55%,#2e1f12)',
+    beforeBg: 'linear-gradient(135deg,#8d9b8c,#5d6b5c 55%,#3c4a3c)',
+  },
+  {
+    id: 'ba-kitchen',
+    title: 'Kitchen Remodel',
+    tag: 'Remodel',
+    after: 'Remodeled kitchen',
+    afterLabel: 'After — add your photo',
+    before: 'Dated kitchen',
+    beforeLabel: 'Before — add your photo',
+    afterBg: 'linear-gradient(135deg,#c9a06b,#8f6c3d 55%,#5e4526)',
+    beforeBg: 'linear-gradient(135deg,#7b8288,#4d5358 55%,#2c3034)',
+  },
+];
+---
+<section id="work" class="bg-[#f0ead9] px-4 py-16">
+  <div class="mx-auto w-full max-w-[1080px]">
+    <SectionHead
+      eyebrow="Our work"
+      title={'Drag the slider. <span class="text-moss">See the difference.</span>'}
+      sub="Real before-and-after transformations. (Photos load here — send us yours and we'll drop them in.)"
+    />
+    <div class="grid gap-6 md:grid-cols-3">
+      {baItems.map((item) => (
+        <article class="overflow-hidden rounded-[14px] border border-line bg-elevated shadow-card">
+          <div
+            id={item.id}
+            class="ba relative aspect-[4/3] cursor-ew-resize touch-pan-y select-none overflow-hidden bg-[#222]"
+            data-ba-slider
+          >
+            <div class="ba-after absolute inset-0 bg-cover bg-center" style={`background-image:${item.afterBg}`}>
+              <div class="absolute inset-0 grid place-items-center p-5 text-center text-[0.92rem] font-bold tracking-[0.02em] text-white/90">
+                {item.after}<small class="mt-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.06em] opacity-75">{item.afterLabel}</small>
+              </div>
+            </div>
+            <div class="ba-before absolute inset-0 bg-cover bg-center" style={`background-image:${item.beforeBg};clip-path:inset(0 50% 0 0)`}>
+              <div class="absolute inset-0 grid place-items-center p-5 text-center text-[0.92rem] font-bold tracking-[0.02em] text-white/90">
+                {item.before}<small class="mt-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.06em] opacity-75">{item.beforeLabel}</small>
+              </div>
+            </div>
+            <span class="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]">Before</span>
+            <span class="absolute top-3 right-3 rounded-full bg-black/55 px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]">After</span>
+            <div
+              class="ba-handle absolute top-0 bottom-0 left-1/2 z-[5] w-[3px] bg-white shadow-[0_0_12px_rgba(0,0,0,0.5)]"
+              role="slider"
+              aria-label={`Before and after comparison: ${item.title}`}
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              tabindex="0"
+            >
+              <span class="absolute top-1/2 left-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white shadow-[0_4px_14px_rgba(0,0,0,0.4)]" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14281c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 18 6-6-6-6" /><path d="m15 18-6-6 6-6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2.5 px-5 py-4">
+            <h3 class="text-[1.05rem] font-bold text-ink">{item.title}</h3>
+            <span class="rounded-full bg-[#e8f0e6] px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-moss">{item.tag}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

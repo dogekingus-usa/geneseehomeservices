@@ -1,0 +1,27 @@
+---
+// SectionHead.astro — eyebrow + heading + sub (shared by all 8 sections)
+// tag: 'h1' on the page's single primary heading (Hero), 'h2' everywhere else.
+interface Props {
+  eyebrow: string;
+  title: string;          // may contain <span class="accent-text">…</span>
+  sub?: string;
+  dark?: boolean;         // on inverse (pine) backgrounds
+  light?: boolean;        // on tinted (cream/warm) backgrounds
+  tag?: 'h1' | 'h2';
+}
+const { eyebrow, title, sub, dark = false, light = false, tag = 'h2' } = Astro.props;
+const Heading = tag;
+const eyebrowClass = dark
+  ? 'bg-white/10 text-accent-2'
+  : light
+    ? 'bg-black/10 text-moss'
+    : 'bg-[#e8f0e6] text-moss';
+const h2Class = dark ? 'text-white' : 'text-ink';
+const subClass = dark ? 'text-[#c8d6cb]' : 'text-ink-soft';
+---
+
+<div class="mx-auto mb-11 max-w-[720px] text-center">
+  <span class={`mb-3.5 inline-block rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] ${eyebrowClass}`}>{eyebrow}</span>
+  <Heading class={`mb-3 text-[clamp(1.7rem,4vw,2.4rem)] font-bold ${h2Class}`} set:html={title} />
+  {sub && <p class={`mx-auto mb-8 max-w-[60ch] ${subClass}`}>{sub}</p>}
+</div>

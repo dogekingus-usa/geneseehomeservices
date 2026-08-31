@@ -1,0 +1,63 @@
+---
+// index.astro — homepage: all 8 skeleton sections composed (plan §3, URL /)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import SpecialsStrip from '../components/sections/SpecialsStrip.astro';
+import ServicesSection from '../components/sections/ServicesSection.astro';
+import WorkSection from '../components/sections/WorkSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import PricingSection from '../components/sections/PricingSection.astro';
+import ReviewsSection from '../components/sections/ReviewsSection.astro';
+import ReferralStrip from '../components/sections/ReferralStrip.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import QuoteSection from '../components/sections/QuoteSection.astro';
+import { SITE } from '../config/site';
+
+const title = 'Genesee Home Services | Lawn Care and Fencing, Rochester NY';
+const description =
+  'Local, insured lawn mowing, fence construction, power washing, and kitchen remodels serving Rochester, NY. Free estimates — call (555) 555-0199.';
+
+// HomeAndConstructionBusiness schema — plan §6. NO aggregateRating/review:
+// guardrail §13 — real reviews only (Soren's D+2 templates supersede).
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: SITE.name,
+  description: 'Lawn care, fence construction, power washing, and handyman/kitchen remodel services in Rochester, NY.',
+  telephone: SITE.nap.phoneTel,
+  email: SITE.nap.email,
+  image: `${SITE.url}/og-cover.jpg`,
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.nap.street,
+    addressLocality: SITE.nap.city,
+    addressRegion: SITE.nap.region,
+    postalCode: SITE.nap.zip,
+    addressCountry: SITE.nap.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: SITE.nap.geo.latitude, longitude: SITE.nap.geo.longitude },
+  areaServed: SITE.areasServed.filter((a) => a !== '+ nearby'),
+  openingHours: 'Mo-Sa 07:00-19:00',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Property Services',
+    itemListElement: SITE.services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name },
+    })),
+  },
+};
+---
+<BaseLayout title={title} description={description} canonicalPath="/" jsonLd={businessSchema} currentPath="/">
+  <Hero />
+  <SpecialsStrip />
+  <ServicesSection />
+  <WorkSection />
+  <ContactSection />
+  <PricingSection />
+  <ReviewsSection />
+  <ReferralStrip />
+  <FaqSection />
+  <QuoteSection />
+</BaseLayout>

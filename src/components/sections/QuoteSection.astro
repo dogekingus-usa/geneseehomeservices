@@ -1,0 +1,62 @@
+---
+// QuoteSection.astro — section 8: PRIMARY CONVERSION form (plan §5, Cove owns spec D+2).
+// Fields per plan: name, phone, email, service (multi-select of 4), property type,
+// town, message, preferred contact time — Cove's final spec lands D+2; skeleton
+// field set ported now (≤6 fields incl. service select). Validation: Ty's TS (D+3).
+// Form endpoint: mailto placeholder (skeleton) — Cove swaps to formsubmit endpoint.
+import { SITE } from '../../config/site';
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+
+const phoneHref = `tel:${SITE.nap.phoneTel}`;
+const serviceOptions = [
+  'Lawn care',
+  'Fence construction / repair',
+  'Power washing',
+  'Handyman / repairs',
+  'Kitchen remodel',
+  'Multiple services',
+];
+---
+<section id="quote" class="bg-gradient-to-br from-brand-deep to-brand px-4 py-16 text-white">
+  <div class="mx-auto w-full max-w-[1080px]">
+    <SectionHead
+      eyebrow="Free quote"
+      title="Tell us what you need."
+      sub="We reply within one business day — usually within the hour."
+      dark
+    />
+    <div class="mx-auto max-w-[640px] rounded-[14px] bg-elevated p-7 text-ink shadow-card">
+      <form action={`mailto:${SITE.nap.email}`} method="post" enctype="text/plain" data-quote-form>
+        <div class="grid gap-x-3.5 md:grid-cols-2">
+          <div>
+            <label for="f-name" class="mb-1.5 block text-[0.85rem] font-bold">Name *</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name"
+              class="mb-4 min-h-12 w-full rounded-[10px] border-[1.5px] border-line bg-white px-4 py-3.5 text-ink focus:border-accent focus:outline-2 focus:outline-accent" />
+          </div>
+          <div>
+            <label for="f-phone" class="mb-1.5 block text-[0.85rem] font-bold">Phone *</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(555) 555-5555" inputmode="tel"
+              class="mb-4 min-h-12 w-full rounded-[10px] border-[1.5px] border-line bg-white px-4 py-3.5 text-ink focus:border-accent focus:outline-2 focus:outline-accent" />
+          </div>
+        </div>
+        <label for="f-service" class="mb-1.5 block text-[0.85rem] font-bold">Service needed *</label>
+        <select id="f-service" name="service" required
+          class="mb-4 min-h-12 w-full rounded-[10px] border-[1.5px] border-line bg-white px-4 py-3.5 text-ink focus:border-accent focus:outline-2 focus:outline-accent">
+          <option value="">Choose a service…</option>
+          {serviceOptions.map((opt) => <option>{opt}</option>)}
+        </select>
+        <label for="f-msg" class="mb-1.5 block text-[0.85rem] font-bold">Tell us about the job</label>
+        <textarea id="f-msg" name="message" rows="4" placeholder="Address, what needs doing, timeline…"
+          class="mb-4 min-h-12 w-full rounded-[10px] border-[1.5px] border-line bg-white px-4 py-3.5 text-ink focus:border-accent focus:outline-2 focus:outline-accent"></textarea>
+        <button type="submit" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-bold text-on-amber shadow-[0_8px_20px_rgba(232,163,61,0.35)] transition hover:bg-accent-2 active:scale-[0.98]">
+          Request my free estimate
+        </button>
+        <p class="mt-2.5 text-center text-[0.78rem] text-ink-soft">
+          Prefer to talk? Call or text <a href={phoneHref} class="inline-flex items-center gap-1 font-bold text-brand"><Icon name="phone" size={14} />{SITE.nap.phoneDisplay}</a>
+        </p>
+        <p class="mt-2.5 text-center text-[0.78rem] font-semibold text-moss">Licensed • Insured • Free estimates</p>
+      </form>
+    </div>
+  </div>
+</section>

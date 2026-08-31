@@ -1,0 +1,30 @@
+---
+// Btn.astro — brand button (anchor). variants: amber | dark | ghost | call
+// Touch target ≥48px (skeleton .btn min-height). Amber = dark text (AA).
+interface Props {
+  href: string;
+  variant?: 'amber' | 'dark' | 'ghost' | 'call';
+  class?: string;
+  ariaLabel?: string;
+  target?: string;
+  rel?: string;
+}
+const { href, variant = 'amber', class: className = '', ariaLabel, target, rel } = Astro.props;
+
+const variantClass: Record<string, string> = {
+  amber: 'bg-accent text-on-amber shadow-[0_8px_20px_rgba(232,163,61,0.35)] hover:bg-accent-2',
+  dark: 'bg-brand text-on-brand shadow-[0_8px_20px_rgba(20,40,28,0.3)] hover:bg-brand-deep',
+  ghost: 'border-2 border-brand text-brand hover:bg-brand hover:text-on-brand',
+  call: 'bg-white text-brand',
+};
+---
+
+<a
+  href={href}
+  target={target}
+  rel={rel}
+  aria-label={ariaLabel}
+  class={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-bold no-underline transition-transform duration-100 active:scale-[0.98] ${variantClass[variant]} ${className}`}
+>
+  <slot />
+</a>
