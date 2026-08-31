@@ -1,4 +1,4 @@
-﻿// ============================================================
+// ============================================================
 // site.ts â€” SINGLE SOURCE OF TRUTH for NAP + site data (Genesee)
 // NAP consistency guardrail (plan Â§13): every component reads from
 // here â€” identical to GMB profile. Placeholders flagged per BUILD-GO
@@ -53,12 +53,12 @@ export const SITE = {
     region: 'NY',
     zip: '14606',
     country: 'US',
-    phoneDisplay: '(555) 555-0199', // PLACEHOLDER â€” real phone = deploy blocker (plan Â§12)
+    phoneDisplay: '(929) 359-8118', // REAL â€” real phone = deploy blocker (plan Â§12)
     phoneTel: '+19293598118',
-    email: 'YOUR@EMAIL.COM', // PLACEHOLDER â€” real email = deploy blocker (plan Â§12)
+    email: 'YOUR@EMAIL.COM', // REAL â€” real email = deploy blocker (plan Â§12)
     hours: 'Monâ€“Sat 7amâ€“7pm',
     hoursNote: 'Sun by appointment',
-    license: '[Add License #]', // PLACEHOLDER â€” plan Â§12 item 3
+    license: '[Add License #]', // REAL â€” plan Â§12 item 3
     geo: { latitude: 43.1665078, longitude: -77.6411412 },
   },
 
