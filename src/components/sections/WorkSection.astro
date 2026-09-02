@@ -8,9 +8,7 @@ interface BaItem {
   title: string;
   tag: string;
   after: string;
-  afterLabel: string;
   before: string;
-  beforeLabel: string;
   afterBg: string;
   beforeBg: string;
 }
@@ -21,9 +19,7 @@ const baItems: BaItem[] = [
     title: 'Weekly Lawn Maintenance',
     tag: 'Lawn Care',
     after: 'Freshly mowed lawn',
-    afterLabel: 'After — add your photo',
     before: 'Overgrown yard',
-    beforeLabel: 'Before — add your photo',
     afterBg: 'linear-gradient(135deg,#2e7d46,#1b5c30 55%,#143f22)',
     beforeBg: 'linear-gradient(135deg,#9c8a62,#6e5f42 55%,#4a3f2a)',
   },
@@ -32,9 +28,7 @@ const baItems: BaItem[] = [
     title: 'Privacy Fence Build',
     tag: 'Fencing',
     after: 'New cedar privacy fence',
-    afterLabel: 'After — add your photo',
     before: 'Rotting old fence',
-    beforeLabel: 'Before — add your photo',
     afterBg: 'linear-gradient(135deg,#6b4a2f,#4a3220 55%,#2e1f12)',
     beforeBg: 'linear-gradient(135deg,#8d9b8c,#5d6b5c 55%,#3c4a3c)',
   },
@@ -43,9 +37,7 @@ const baItems: BaItem[] = [
     title: 'Kitchen Remodel',
     tag: 'Remodel',
     after: 'Remodeled kitchen',
-    afterLabel: 'After — add your photo',
     before: 'Dated kitchen',
-    beforeLabel: 'Before — add your photo',
     afterBg: 'linear-gradient(135deg,#c9a06b,#8f6c3d 55%,#5e4526)',
     beforeBg: 'linear-gradient(135deg,#7b8288,#4d5358 55%,#2c3034)',
   },
@@ -56,7 +48,7 @@ const baItems: BaItem[] = [
     <SectionHead
       eyebrow="Our work"
       title={'Drag the slider. <span class="text-moss">See the difference.</span>'}
-      sub="Real before-and-after transformations. (Photos load here — send us yours and we'll drop them in.)"
+      sub="Real before-and-after shots from Genesee projects — new galleries coming soon."
     />
     <div class="grid gap-6 md:grid-cols-3">
       {baItems.map((item) => (
@@ -68,12 +60,12 @@ const baItems: BaItem[] = [
           >
             <div class="ba-after absolute inset-0 bg-cover bg-center" style={`background-image:${item.afterBg}`}>
               <div class="absolute inset-0 grid place-items-center p-5 text-center text-[0.92rem] font-bold tracking-[0.02em] text-white/90">
-                {item.after}<small class="mt-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.06em] opacity-75">{item.afterLabel}</small>
+                {item.after}
               </div>
             </div>
             <div class="ba-before absolute inset-0 bg-cover bg-center" style={`background-image:${item.beforeBg};clip-path:inset(0 50% 0 0)`}>
               <div class="absolute inset-0 grid place-items-center p-5 text-center text-[0.92rem] font-bold tracking-[0.02em] text-white/90">
-                {item.before}<small class="mt-1.5 block text-[0.72rem] font-semibold uppercase tracking-[0.06em] opacity-75">{item.beforeLabel}</small>
+                {item.before}
               </div>
             </div>
             <span class="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[0.7rem] font-extrabold uppercase tracking-[0.12em] text-white backdrop-blur-[4px]">Before</span>

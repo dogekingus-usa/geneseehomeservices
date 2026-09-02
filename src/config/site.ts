@@ -252,7 +252,7 @@ export const SITE = {
     {
       heading: 'Contact',
       links: [
-        { href: 'tel:+15555550199', label: '(555) 555-0199' },
+        { href: 'tel:+19293598118', label: '(929) 359-8118' },
         { href: '/quote/', label: 'Monâ€“Sat 7amâ€“7pm' },
         { href: '/quote/', label: 'Sun by appointment' },
       ],
