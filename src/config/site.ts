@@ -55,7 +55,7 @@ export const SITE = {
     country: 'US',
     phoneDisplay: '(929) 359-8118', // REAL — real phone = deploy blocker (plan §12)
     phoneTel: '+19293598118',
-    email: 'YOUR@EMAIL.COM', // REAL — real email = deploy blocker (plan §12)
+    email: 'info@geneseehomeservices.com', // REAL — real email = deploy blocker (plan §12)
     hours: 'Mon–Sat 7am–7pm',
     hoursNote: 'Sun by appointment',
     license: '[Add License #]', // REAL — real license = deploy blocker (plan §12)
