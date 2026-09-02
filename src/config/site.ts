@@ -1,7 +1,7 @@
 // ============================================================
-// site.ts â€” SINGLE SOURCE OF TRUTH for NAP + site data (Genesee)
-// NAP consistency guardrail (plan Â§13): every component reads from
-// here â€” identical to GMB profile. Placeholders flagged per BUILD-GO
+// site.ts — SINGLE SOURCE OF TRUTH for NAP + site data (Genesee)
+// NAP consistency guardrail (plan §13): every component reads from
+// here — identical to GMB profile. Placeholders flagged per BUILD-GO
 // 2026-08-31 10:05 ICT (phone/email allowed in build, deploy-gate holds).
 // ============================================================
 
@@ -46,23 +46,23 @@ export const SITE = {
   tagline: 'Four trades. One reliable crew.',
   url: 'https://geneseehomeservices.com',
 
-  // --- NAP (matches GMB â€” 86 Myrtle St, Rochester, NY 14606) ---
+  // --- NAP (matches GMB — 86 Myrtle St, Rochester, NY 14606) ---
   nap: {
     street: '86 Myrtle St',
     city: 'Rochester',
     region: 'NY',
     zip: '14606',
     country: 'US',
-    phoneDisplay: '(929) 359-8118', // REAL â€” real phone = deploy blocker (plan Â§12)
+    phoneDisplay: '(929) 359-8118', // REAL — real phone = deploy blocker (plan §12)
     phoneTel: '+19293598118',
-    email: 'YOUR@EMAIL.COM', // REAL â€” real email = deploy blocker (plan Â§12)
-    hours: 'Monâ€“Sat 7amâ€“7pm',
+    email: 'YOUR@EMAIL.COM', // REAL — real email = deploy blocker (plan §12)
+    hours: 'Mon–Sat 7am–7pm',
     hoursNote: 'Sun by appointment',
-    license: '[Add License #]', // REAL â€” plan Â§12 item 3
+    license: '[Add License #]', // REAL — real license = deploy blocker (plan §12)
     geo: { latitude: 43.1665078, longitude: -77.6411412 },
   },
 
-  // --- Navigation (plan Â§4: â‰¤7 items + Free Quote CTA + click-to-call) ---
+  // --- Navigation (plan §4: ≤7 items + Free Quote CTA + click-to-call) ---
   nav: [
     { href: '/', label: 'Home' },
     { href: '/lawn-care/', label: 'Lawn Care' },
@@ -73,7 +73,7 @@ export const SITE = {
     { href: '/reviews/', label: 'Reviews' },
   ],
 
-  // --- Service areas (plan Â§6: town pages under /service-areas/) ---
+  // --- Service areas (plan §6: town pages under /service-areas/) ---
   townPages: [
     { slug: 'rochester', name: 'Rochester' },
     { slug: 'irondequoit', name: 'Irondequoit' },
@@ -87,13 +87,13 @@ export const SITE = {
     'Henrietta', 'Brighton', 'Spencerport', '+ nearby',
   ],
 
-  // --- Services (4 trades â€” skeleton Â§services, plan keyword map) ---
+  // --- Services (4 trades — skeleton §services, plan keyword map) ---
   services: [
     {
       slug: 'lawn-care',
       name: 'Lawn Care',
       short: 'Lawn Care',
-      blurb: 'Weekly or bi-weekly mowing, edging, trimming, and blowing. Set it and forget it â€” your yard is handled.',
+      blurb: 'Weekly or bi-weekly mowing, edging, trimming, and blowing. Set it and forget it — your yard is handled.',
       price: 'From $35',
       priceNote: '/ visit',
       icon: 'lawn',
@@ -102,7 +102,7 @@ export const SITE = {
       slug: 'fencing',
       name: 'Fence Construction',
       short: 'Fencing',
-      blurb: 'Privacy, picket, vinyl, and wood fences â€” new builds and repairs. Sturdy posts, straight lines, gates that swing true.',
+      blurb: 'Privacy, picket, vinyl, and wood fences — new builds and repairs. Sturdy posts, straight lines, gates that swing true.',
       price: 'From $22',
       priceNote: '/ linear ft',
       icon: 'fence',
@@ -127,7 +127,7 @@ export const SITE = {
     },
   ],
 
-  // --- Pricing plans (skeleton Â§pricing) ---
+  // --- Pricing plans (skeleton §pricing) ---
   pricing: [
     {
       name: 'Lawn Care Plan',
@@ -159,44 +159,44 @@ export const SITE = {
       amount: '3 tiers',
       amountNote: 'to fit any budget',
       features: [
-        { strong: 'Refresh', text: ' â€” paint, hardware, fixtures' },
-        { strong: 'Renovate', text: ' â€” counters, cabinets, backsplash' },
-        { strong: 'Full remodel', text: ' â€” layout, demo, finish' },
+        { strong: 'Refresh', text: ' — paint, hardware, fixtures' },
+        { strong: 'Renovate', text: ' — counters, cabinets, backsplash' },
+        { strong: 'Full remodel', text: ' — layout, demo, finish' },
         { text: 'Free design consult' },
       ],
       ctaLabel: 'Get a quote',
     },
   ],
 
-  // --- Reviews (PLACEHOLDERS â€” plan Â§12 item 6: real reviews required
+  // --- Reviews (PLACEHOLDERS — plan §12 item 6: real reviews required
   //     before any Review/AggregateRating schema; never fabricate) ---
   reviews: [
     {
-      stars: 'â˜…â˜…â˜…â˜…â˜…',
+      stars: '★★★★★',
       text: 'They mow every week like clockwork and the yard has never looked better. The fence they built last summer still looks brand new.',
       who: 'Sarah M.',
       meta: '[Neighborhood], Google review',
     },
     {
-      stars: 'â˜…â˜…â˜…â˜…â˜…',
-      text: 'Power washed our driveway and siding â€” looked like a different house. Fair price, showed up when they said they would.',
+      stars: '★★★★★',
+      text: 'Power washed our driveway and siding — looked like a different house. Fair price, showed up when they said they would.',
       who: 'James T.',
       meta: '[Neighborhood], Google review',
     },
     {
-      stars: 'â˜…â˜…â˜…â˜…â˜…',
+      stars: '★★★★★',
       text: 'They remodeled our kitchen from drab to dream in three weeks. Clean crew, clear communication, zero surprises on the bill.',
       who: 'Angela & Rob K.',
       meta: '[Neighborhood], Google review',
     },
   ],
-  reviewLink: 'https://www.google.com/maps', // GMB link â€” update when profile verified
+  reviewLink: 'https://www.google.com/maps', // GMB link — update when profile verified
 
-  // --- FAQ (skeleton Â§faq) ---
+  // --- FAQ (skeleton §faq) ---
   faqs: [
     {
       q: 'Do you offer free estimates?',
-      a: 'Yes â€” every fence, power washing, and remodel project starts with a free, written estimate. Lawn care is priced per visit, and the first quote is on us.',
+      a: 'Yes — every fence, power washing, and remodel project starts with a free, written estimate. Lawn care is priced per visit, and the first quote is on us.',
     },
     {
       q: 'Are you licensed and insured?',
@@ -208,15 +208,15 @@ export const SITE = {
     },
     {
       q: 'Can you handle a fence and a remodel at the same time?',
-      a: "That's exactly what we're built for â€” one crew managing multiple trades. You get one contract, one invoice, one person to call.",
+      a: "That's exactly what we're built for — one crew managing multiple trades. You get one contract, one invoice, one person to call.",
     },
     {
       q: 'What areas do you cover?',
-      a: 'We serve Rochester and the surrounding towns â€” Gates, Greece, Chili, Irondequoit, Henrietta, Brighton, Spencerport, and nearby. Not sure if you\'re in range? Call and ask.',
+      a: 'We serve Rochester and the surrounding towns — Gates, Greece, Chili, Irondequoit, Henrietta, Brighton, Spencerport, and nearby. Not sure if you\'re in range? Call and ask.',
     },
   ],
 
-  // --- Footer columns (plan Â§4: NAP + services + areas + company/legal) ---
+  // --- Footer columns (plan §4: NAP + services + areas + company/legal) ---
   footerColumns: [
     {
       heading: 'Services',
@@ -253,7 +253,7 @@ export const SITE = {
       heading: 'Contact',
       links: [
         { href: 'tel:+19293598118', label: '(929) 359-8118' },
-        { href: '/quote/', label: 'Monâ€“Sat 7amâ€“7pm' },
+        { href: '/quote/', label: 'Mon–Sat 7am–7pm' },
         { href: '/quote/', label: 'Sun by appointment' },
       ],
     },
@@ -261,4 +261,3 @@ export const SITE = {
 };
 
 export type SiteConfig = typeof SITE;
-

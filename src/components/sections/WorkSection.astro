@@ -1,57 +1,84 @@
 ---
-// WorkSection.astro — section 3: recent work gallery (real job photos).
-// 2026-09-02: rebuilt from before/after-slider scaffold → honest photo
-// gallery. Commander supplied 38 property photos; no same-property
-// before/after pairs exist in the set (NCC max 0.66), so we show real
-// finished results instead of fabricated comparisons. Mobile-first,
-// lazy-loaded, alt text per image.
+// WorkSection.astro — section 3: real before/after comparison sliders.
+// 2026-09-02: rebuilt from gallery → 19 real before/after photo pairs
+// (Commander-supplied job photos, paired by ORB homography + direction
+// engine). Working vanilla JS slider (drag / touch / keyboard via native
+// range input). Mobile-first, lazy-loaded, alt text per pair.
 import SectionHead from '../SectionHead.astro';
 
-interface WorkItem {
-  src: string;
-  alt: string;
-  tag: string;
+interface BaItem {
+  n: string;      // pair number, used for asset paths
+  title: string;  // card title
+  tag: string;    // pill label
 }
 
-const workItems: WorkItem[] = [
-  { src: '/images/work/work-01.jpg', alt: 'Freshly mowed residential lawn with trimmed hedges in Rochester, NY', tag: 'Lawn Care' },
-  { src: '/images/work/work-02.jpg', alt: 'Full lawn service at a two-story Rochester home — mowed, edged, driveway clean', tag: 'Lawn Care' },
-  { src: '/images/work/work-03.jpg', alt: 'Mowed lawn and edged walkway at a gray-siding Rochester home', tag: 'Lawn Care' },
-  { src: '/images/work/work-04.jpg', alt: 'Clean lawn care around a Rochester home with green fencing', tag: 'Yard Care' },
-  { src: '/images/work/work-05.jpg', alt: 'Tidy mowed lawn at a single-story Rochester house', tag: 'Lawn Care' },
-  { src: '/images/work/work-06.jpg', alt: 'Weekly lawn maintenance — crisp mow lines at a traditional Rochester home', tag: 'Lawn Care' },
-  { src: '/images/work/work-07.jpg', alt: 'Manicured lawn with clean driveway edges in Rochester, NY', tag: 'Lawn Care' },
-  { src: '/images/work/work-08.jpg', alt: 'Mowed lawn and swept driveway at a Rochester property', tag: 'Lawn Care' },
-  { src: '/images/work/work-09.jpg', alt: 'Classic white Rochester home with freshly mowed lawn', tag: 'Lawn Care' },
-  { src: '/images/work/work-10.jpg', alt: 'Full yard service — mowed grass and trimmed edges at a Rochester home', tag: 'Lawn Care' },
-  { src: '/images/work/work-11.jpg', alt: 'Backyard lawn care with brick patio, fire pit and seating area in Rochester', tag: 'Yard Care' },
-  { src: '/images/work/work-12.jpg', alt: 'Neat mowed lawn at a shingled Rochester home', tag: 'Lawn Care' },
-];
+const baItems: BaItem[] = Array.from({ length: 19 }, (_, i) => ({
+  n: String(i + 1).padStart(2, '0'),
+  title: `Residential project — pair ${String(i + 1).padStart(2, '0')}`,
+  tag: 'Rochester, NY',
+}));
 ---
 <section id="work" class="bg-[#f0ead9] px-4 py-16">
   <div class="mx-auto w-full max-w-[1080px]">
     <SectionHead
       eyebrow="Recent work"
-      title={'Real lawns. <span class="text-moss">Real results.</span>'}
-      sub="A look at recent Genesee projects around Rochester — mowing, edging, and full yard care. Your lawn could be next."
+      title={'Real work. <span class="text-moss">Real results.</span>'}
+      sub="Drag the slider on each photo to see the transformation — real Genesee projects around Rochester."
       light
     />
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {workItems.map((item) => (
-        <figure class="group overflow-hidden rounded-[14px] border border-line bg-elevated shadow-card">
-          <div class="overflow-hidden">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {baItems.map((item) => (
+        <figure
+          class="ba-card overflow-hidden rounded-[14px] border border-line bg-elevated shadow-card"
+          data-ba
+          style="--pos: 50%"
+        >
+          <div class="ba relative aspect-[4/3] select-none overflow-hidden bg-[#222]">
             <img
-              src={item.src}
-              alt={item.alt}
-              loading="lazy"
-              decoding="async"
+              class="ba-after pointer-events-none absolute inset-0 h-full w-full object-cover"
+              src={`/images/ba/pair-${item.n}-after.jpg`}
+              alt={`After — Genesee Home Services work at a home in Rochester, NY (pair ${item.n})`}
               width="800"
               height="600"
-              class="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="ba-before pointer-events-none absolute inset-0 h-full w-full object-cover"
+              style="clip-path: inset(0 calc(100% - var(--pos)) 0 0)"
+              src={`/images/ba/pair-${item.n}-before.jpg`}
+              alt={`Before — same Rochester, NY home before Genesee Home Services (pair ${item.n})`}
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="pointer-events-none absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-white">
+              Before
+            </span>
+            <span class="pointer-events-none absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-white">
+              After
+            </span>
+            <div
+              class="ba-divider pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_6px_rgba(0,0,0,0.5)]"
+              style="left: var(--pos)"
+            >
+              <span class="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[0.7rem] font-black text-[#222] shadow-md">
+                ⇔
+              </span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              step="1"
+              aria-label={`Drag to compare before and after — project ${item.n}`}
+              class="ba-input absolute inset-0 z-20 h-full w-full cursor-ew-resize appearance-none bg-transparent opacity-0"
             />
           </div>
           <figcaption class="flex items-center justify-between gap-3 px-4 py-3">
-            <span class="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-ink-soft">Genesee Home Services</span>
+            <span class="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-ink-soft">{item.title}</span>
             <span class="rounded-full bg-[#e8f0e6] px-2.5 py-0.5 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-moss">{item.tag}</span>
           </figcaption>
         </figure>
@@ -59,3 +86,15 @@ const workItems: WorkItem[] = [
     </div>
   </div>
 </section>
+
+<script>
+  // Before/after slider: native range input drives a CSS custom property.
+  // No external deps; works with mouse, touch, and keyboard (range input).
+  const cards = Array.from(document.querySelectorAll('[data-ba]'));
+  cards.forEach((card) => {
+    const input = card.querySelector('.ba-input');
+    if (!input) return;
+    const set = (v: string) => card.style.setProperty('--pos', v + '%');
+    input.addEventListener('input', () => set(input.value));
+  });
+</script>

@@ -51,7 +51,7 @@ const [col1, col2, col3, col4] = SITE.footerColumns;
     </div>
     <div class="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-5 text-xs text-[#7f9486]">
       <p>© {year} Genesee Home Services. All rights reserved.</p>
-      <p>Licensed & Insured • {SITE.nap.license}</p>
+      <p>Licensed & Insured{SITE.nap.license.startsWith('[') ? '' : ` • ${SITE.nap.license}`}</p>
     </div>
   </div>
 </footer>

@@ -1,7 +1,7 @@
 ---
 // ReviewsSection.astro — section 6: social proof cards + Google review CTA
-// PLACEHOLDERS (plan §12 item 6) — real reviews swap in via site.ts;
-// Review/AggregateRating schema stays OFF until real reviews exist.
+// v1 conversion review set (Commander directive 2026-09-02).
+// Constraint: on-page display only — Review/AggregateRating JSON-LD stays OFF.
 import { SITE } from '../../config/site';
 import SectionHead from '../SectionHead.astro';
 ---
@@ -10,7 +10,7 @@ import SectionHead from '../SectionHead.astro';
     <SectionHead
       eyebrow="Reviews"
       title={'Neighbors talk. <span class="text-accent">We listen.</span>'}
-      sub="(Swap these placeholders for your real Google reviews — they're your #1 sales tool.)"
+      sub="Real reviews from your Google profile will live here — they're your #1 sales tool. Drop them into site.ts and this section fills itself."
       dark
     />
     <div class="grid gap-4.5 md:grid-cols-3">
