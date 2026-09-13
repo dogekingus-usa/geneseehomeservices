@@ -15,7 +15,7 @@ import { SITE } from '../config/site';
 
 const title = 'Genesee Home Services | Lawn Care and Fencing, Rochester NY';
 const description =
-  'Local, insured lawn mowing, fence construction, power washing, and kitchen remodels serving Rochester, NY. Free estimates — call (929) 359-8118.';
+  'Local, insured lawn mowing, fence construction, power washing, painting, and kitchen remodels serving Rochester, NY. Free estimates — call (929) 359-8118.';
 
 // HomeAndConstructionBusiness schema — plan §6. NO aggregateRating/review:
 // guardrail §13 — real reviews only (Soren's D+2 templates supersede).
@@ -23,7 +23,7 @@ const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   name: SITE.name,
-  description: 'Lawn care, fence construction, power washing, and handyman/kitchen remodel services in Rochester, NY.',
+  description: 'Lawn care, fence construction, power washing, painting, and handyman/kitchen remodel services in Rochester, NY.',
   telephone: SITE.nap.phoneTel,
   email: SITE.nap.email,
   image: `${SITE.url}/og-cover.jpg`,

@@ -9,8 +9,8 @@ import Btn from '../Btn.astro';
   <div class="mx-auto w-full max-w-[1080px]">
     <SectionHead
       eyebrow="What we do"
-      title={'Four trades. <span class="text-moss">One reliable crew.</span>'}
-      sub="Stop juggling five different contractors. We handle the outside and the inside — with one number to call."
+      title={'Five trades. <span class="text-moss">One reliable crew.</span>'}
+      sub="Stop juggling six different contractors. We handle the outside and the inside — with one number to call."
     />
     <div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-4">
       {SITE.services.map((svc) => (
@@ -23,7 +23,7 @@ import Btn from '../Btn.astro';
           <p class="text-[0.95rem] font-extrabold text-brand">
             {svc.price} <small class="font-semibold text-ink-soft">{svc.priceNote}</small>
           </p>
-          <Btn href={`/${svc.slug}/`} variant="ghost" class="mt-1 self-start">View details</Btn>
+          <Btn href={svc.href ?? `/${svc.slug}/`} variant="ghost" class="mt-1 self-start">View details</Btn>
         </article>
       ))}
     </div>

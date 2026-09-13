@@ -18,6 +18,7 @@ export interface Service {
   price: string;
   priceNote: string;
   icon: string;
+  href?: string;
 }
 
 export interface PricePlan {
@@ -43,7 +44,7 @@ export interface Faq {
 
 export const SITE = {
   name: 'Genesee Home Services',
-  tagline: 'Four trades. One reliable crew.',
+  tagline: 'Five trades. One reliable crew.',
   url: 'https://geneseehomeservices.com',
 
   // --- NAP (matches GMB — 86 Myrtle St, Rochester, NY 14606) ---
@@ -115,6 +116,16 @@ export const SITE = {
       price: 'From $120',
       priceNote: '/ job',
       icon: 'wash',
+    },
+    {
+      slug: 'painting',
+      name: 'Painting',
+      short: 'Painting',
+      blurb: 'Interior and exterior painting — walls, ceilings, trim, doors, and cabinets. Careful prep, crisp lines, and clean-up included.',
+      price: 'Free',
+      priceNote: 'estimates',
+      icon: 'paint',
+      href: '/quote/',
     },
     {
       slug: 'remodels',
@@ -225,6 +236,7 @@ export const SITE = {
         { href: '/fencing/', label: 'Fence Construction' },
         { href: '/power-washing/', label: 'Power Washing' },
         { href: '/remodels/', label: 'Handyman & Remodels' },
+        { href: '/quote/', label: 'Painting' },
       ],
     },
     {
